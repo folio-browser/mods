@@ -36,6 +36,8 @@ def main(ev, outdir):
         m["target"] = "folio"; m["changes"] = [p for p in ["tabs", "page", "sidebar", "toolbar", "urlbar", "newtab", "menus"] if p in s.get("Which parts of Folio?", "").lower()]
     else:
         m["target"] = "site"; m["sites"] = sites; m["replaces"] = True
+        pv = s.get("Page to show it on", "").strip()
+        if pv and pv != "_No response_": m["preview"] = pv if pv.startswith("https://") else "https://" + pv.removeprefix("http://")
     os.makedirs(os.path.join(outdir, mid), exist_ok=True)
     t = re.search(r"https://github\.com/user-attachments/assets/[0-9a-f-]{36}|https://(?:private-)?user-images\.githubusercontent\.com/\S+?\.(?:png|jpe?g|gif|webp)", s.get("Thumbnail", ""))
     if t:

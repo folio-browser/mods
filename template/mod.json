@@ -4,6 +4,7 @@
  "version": "1.0",
  "target": "site",
  "sites": ["example.com"],
+ "preview": "https://example.com/",
  "replaces": true,
  "desc": "One short line about what it does",
  "author": "your-github-name",

@@ -14,6 +14,8 @@ body:
     validations: { required: true }
   - type: input
     attributes: { label: Websites, description: For website mods. Separate with commas., placeholder: youtube.com }
+  - type: input
+    attributes: { label: Page to show it on, description: "For website mods: a page where your mod looks its best, no sign-in needed. Folio's before/after pictures are taken there.", placeholder: "https://www.youtube.com/results?search_query=lofi" }
   - type: checkboxes
     attributes:
       label: "Which parts of Folio?"

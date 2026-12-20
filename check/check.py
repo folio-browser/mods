@@ -29,6 +29,9 @@ def meta_problems(m, folder):
     if t == "folio":
         c = m.get("changes")
         if not isinstance(c, list) or not c or not all(x in PARTS for x in c): p.append("`changes`: what it restyles, from " + ", ".join(PARTS))
+    pv = m.get("preview")
+    if pv is not None and (t != "site" or not isinstance(pv, str) or not re.match(r"^https://[^\s/]+(/\S*)?$", pv) or not any(pv.split("/")[2].lower().removeprefix("www.") == x or pv.split("/")[2].lower().endswith("." + x) for x in (m.get("sites") or []))):
+        p.append("`preview`: a https page on one of your sites, shown in the before/after pictures")
     if not str(m.get("author", "")).strip(): p.append("`author`: your name")
     if not str(m.get("desc", "")).strip(): p.append("`desc`: one short line about what it does")
     if not str(m.get("license", "")).strip(): p.append("`license`: an open license, like MIT")
