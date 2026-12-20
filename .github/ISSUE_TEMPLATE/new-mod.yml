@@ -4,18 +4,18 @@ title: "New mod: "
 labels: ["new mod"]
 body:
   - type: input
-    attributes: { label: Mod name, placeholder: YouTube TUI }
+    attributes: { label: Mod name, placeholder: Cozy Reddit }
     validations: { required: true }
   - type: input
-    attributes: { label: One line about it, placeholder: YouTube as a terminal }
+    attributes: { label: One line about it, placeholder: Reddit in your wallpaper's colors }
     validations: { required: true }
   - type: dropdown
     attributes: { label: "What does it restyle?", options: ["Websites", "Folio itself"] }
     validations: { required: true }
   - type: input
-    attributes: { label: Websites, description: For website mods. Separate with commas., placeholder: youtube.com }
+    attributes: { label: Websites, description: For website mods. Separate with commas., placeholder: reddit.com }
   - type: input
-    attributes: { label: Page to show it on, description: "For website mods: a page where your mod looks its best, no sign-in needed. Folio's before/after pictures are taken there.", placeholder: "https://www.youtube.com/results?search_query=lofi" }
+    attributes: { label: Page to show it on, description: "For website mods: a page where your mod looks its best, no sign-in needed. Folio's before/after pictures are taken there.", placeholder: "https://www.reddit.com/r/EarthPorn/" }
   - type: checkboxes
     attributes:
       label: "Which parts of Folio?"
