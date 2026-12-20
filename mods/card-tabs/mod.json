@@ -1,0 +1,16 @@
+{
+ "id": "card-tabs",
+ "name": "Card Tabs",
+ "version": "1.0",
+ "target": "folio",
+ "desc": "Every tab is its own card",
+ "author": "Folio",
+ "does": [
+  "Taller, rounder tabs",
+  "The open tab is filled with your wallpaper's color"
+ ],
+ "changes": [
+  "tabs"
+ ],
+ "license": "MIT"
+}

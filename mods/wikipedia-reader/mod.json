@@ -1,0 +1,18 @@
+{
+ "id": "wikipedia-reader",
+ "name": "Wikipedia Reader",
+ "version": "1.0",
+ "target": "site",
+ "sites": [
+  "wikipedia.org"
+ ],
+ "replaces": true,
+ "desc": "One calm column in your wallpaper's colors",
+ "author": "Folio",
+ "does": [
+  "Text in one comfortable column",
+  "Your wallpaper's colors",
+  "The side menus are hidden"
+ ],
+ "license": "MIT"
+}

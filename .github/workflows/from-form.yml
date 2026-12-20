@@ -1,0 +1,35 @@
+# "New mod" form -> checks it -> opens a pull request for the maker. The form text is only parsed by from_issue.py, never run.
+name: Mod from the form
+on:
+  issues:
+    types: [opened, edited]
+permissions: { contents: write, issues: write, pull-requests: write }
+concurrency: { group: "form-${{ github.event.issue.number }}", cancel-in-progress: true }
+jobs:
+  form:
+    if: contains(github.event.issue.labels.*.name, 'new mod')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install tinycss2==1.5.1
+      - name: Read the form
+        env: { GH_TOKEN: "${{ github.token }}", N: "${{ github.event.issue.number }}", WHO: "${{ github.event.issue.user.login }}" }
+        run: |
+          set +e
+          mkdir -p /tmp/out
+          ID=$(python3 -I check/from_issue.py "$GITHUB_EVENT_PATH" /tmp/out)
+          case "$ID" in ERROR:*) gh issue comment "$N" --body "@$WHO ${ID#ERROR: }. Edit the form and I'll check again."; exit 1;; esac
+          python3 -I check/check.py "/tmp/out/$ID" > /tmp/report; R=$?
+          if [ $R != 0 ]; then
+            { echo "@$WHO thanks for sending it in! A few things to fix first:"; echo; cat /tmp/report; echo; echo "Edit the form and I'll check again."; } > /tmp/msg
+            gh issue comment "$N" --body-file /tmp/msg; exit 1
+          fi
+          B="mod/$ID-from-$N"
+          git config user.name "folio-mods-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$B"; rm -rf "mods/$ID"; cp -r "/tmp/out/$ID" "mods/$ID"; git add "mods/$ID"
+          git commit -q -m "Add $ID from #$N" -m "Co-authored-by: $WHO <$WHO@users.noreply.github.com>"
+          git push -fq origin "$B"
+          PRN=$(gh pr list --head "$B" --json number -q '.[0].number')
+          { echo "$ID by @$WHO, sent in with the form (#$N)."; echo; cat /tmp/report; echo; echo "Closes #$N"; } > /tmp/body
+          if [ -z "$PRN" ]; then gh pr create --head "$B" --title "New mod: $ID by @$WHO" --body-file /tmp/body; else gh pr edit "$PRN" --body-file /tmp/body; fi
+          gh issue comment "$N" --body "@$WHO it follows the rules ✅ Sammy will try it out next. You'll get a ping here when it's approved."

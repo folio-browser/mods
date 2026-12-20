@@ -1,0 +1,16 @@
+{
+ "id": "big-tabs",
+ "name": "Big Tabs",
+ "version": "1.0",
+ "target": "folio",
+ "desc": "Larger names and icons, easier to read",
+ "author": "Folio",
+ "does": [
+  "Bigger text and icons in the sidebar",
+  "More room around every tab"
+ ],
+ "changes": [
+  "tabs"
+ ],
+ "license": "MIT"
+}

@@ -1,0 +1,35 @@
+# Checks mods in pull requests. Runs the checker from main and only READS the pull request's files, so nothing from a pull request is ever run.
+name: Check mods
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions: { contents: read, pull-requests: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the mod files (data only)
+        env: { GH_TOKEN: "${{ github.token }}", PR: "${{ github.event.pull_request.number }}" }
+        run: |
+          mkdir -p /tmp/pr
+          gh pr diff "$PR" --name-only > /tmp/files
+          grep -E '^mods/[a-z0-9-]+/' /tmp/files | cut -d/ -f2 | sort -u > /tmp/ids || true
+          SHA=$(gh pr view "$PR" --json headRefOid -q .headRefOid)
+          REPO=$(gh pr view "$PR" --json headRepository,headRepositoryOwner -q '.headRepositoryOwner.login+"/"+.headRepository.name')
+          while read -r id; do
+            mkdir -p "/tmp/pr/$id"
+            for f in $(gh api "repos/$REPO/contents/mods/$id?ref=$SHA" -q '.[].name'); do
+              gh api "repos/$REPO/contents/mods/$id/$f?ref=$SHA" -H "Accept: application/vnd.github.raw" > "/tmp/pr/$id/$f"
+            done
+          done < /tmp/ids
+          if grep -vqE '^mods/[a-z0-9-]+/' /tmp/files; then echo "OTHER=1" >> "$GITHUB_ENV"; fi
+      - run: pip install tinycss2==1.5.1
+      - name: Check
+        env: { GH_TOKEN: "${{ github.token }}", PR: "${{ github.event.pull_request.number }}" }
+        run: |
+          set +e
+          if [ -s /tmp/ids ]; then python3 -I check/check.py /tmp/pr/* > /tmp/report; R=$?; else echo "No mod found. Put it in \`mods/<id>/\` (see \`template/\`)." > /tmp/report; R=1; fi
+          [ "${OTHER:-}" = 1 ] && { echo; echo "Note: this also changes files outside \`mods/\`. Sammy will look at those himself."; } >> /tmp/report
+          gh pr comment "$PR" --body-file /tmp/report --edit-last 2>/dev/null || gh pr comment "$PR" --body-file /tmp/report
+          exit $R

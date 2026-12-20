@@ -1,0 +1,15 @@
+# When Sammy merges a mod, the maker gets a ping.
+name: Approved
+on:
+  pull_request_target:
+    types: [closed]
+permissions: { pull-requests: write }
+jobs:
+  ping:
+    if: github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", PR: "${{ github.event.pull_request.number }}", REPO: "${{ github.repository }}" }
+        run: |
+          WHO=$(gh pr view "$PR" -R "$REPO" --json title,author -q 'if (.title|test("by @")) then (.title|capture("by @(?<u>[A-Za-z0-9-]+)").u) else .author.login end')
+          gh pr comment "$PR" -R "$REPO" --body "@$WHO your mod is approved 🎉 It shows up in Folio's Mods page with the next mods update. Thanks for making Folio better! Come say hi on the Folio Discord to get the Mod Maker role."
