@@ -37,6 +37,13 @@ def main(ev, outdir):
     else:
         m["target"] = "site"; m["sites"] = sites; m["replaces"] = True
     os.makedirs(os.path.join(outdir, mid), exist_ok=True)
+    t = re.search(r"https://github\.com/user-attachments/assets/[0-9a-f-]{36}|https://(?:private-)?user-images\.githubusercontent\.com/\S+?\.(?:png|jpe?g|gif|webp)", s.get("Thumbnail", ""))
+    if t:
+        import urllib.request
+        data = urllib.request.urlopen(urllib.request.Request(t.group(0), headers={"User-Agent": "folio-mods-bot"}), timeout=30).read(2 * 1024 * 1024 + 1)
+        kind = {b"\x89PNG": "png", b"\xff\xd8\xff": "jpg", b"GIF8": "gif", b"RIFF": "webp"}
+        ext = next((v for k, v in kind.items() if data.startswith(k)), "bin")
+        open(os.path.join(outdir, mid, "thumb." + ext), "wb").write(data)
     json.dump(m, open(os.path.join(outdir, mid, "mod.json"), "w"), indent=1)
     open(os.path.join(outdir, mid, "mod.css"), "w").write(css + "\n")
     print(mid)

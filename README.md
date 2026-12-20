@@ -12,6 +12,8 @@ Find them in Folio: **Settings › Mods**.
 
 Then Sammy tries it out. Approved mods show up in Folio with the next mods update, with your name on them. Loved ones can come with Folio itself (switched off until people turn them on), always with your name.
 
+**Thumbnail:** every mod needs one: wide like a YouTube thumbnail (16:9), at least 640 wide, under 2 MB, GIFs are fine. Zoom in on the one thing your mod changes; arrows, before/after and a few words all welcome. It's your mod's cover in Folio's Mods page.
+
 Read [the rules](RULES.md) first. The main one: **colors come from the wallpaper.**
 
 ## Colors you can use

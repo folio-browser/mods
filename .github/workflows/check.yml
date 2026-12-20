@@ -24,7 +24,7 @@ jobs:
             done
           done < /tmp/ids
           if grep -vqE '^mods/[a-z0-9-]+/' /tmp/files; then echo "OTHER=1" >> "$GITHUB_ENV"; fi
-      - run: pip install tinycss2==1.5.1
+      - run: pip install tinycss2==1.5.1 pillow==11.3.0
       - name: Check
         env: { GH_TOKEN: "${{ github.token }}", PR: "${{ github.event.pull_request.number }}" }
         run: |

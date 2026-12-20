@@ -20,6 +20,9 @@ body:
       description: For Folio mods. Two mods that change the same part can't be on together.
       options: [{ label: tabs }, { label: page }, { label: sidebar }, { label: toolbar }, { label: urlbar }, { label: newtab }, { label: menus }]
   - type: textarea
+    attributes: { label: Thumbnail, description: "Drag your thumbnail in here. Wide like a YouTube thumbnail (16:9), at least 640 wide, under 2 MB. GIFs are fine. Show off the one thing your mod changes." }
+    validations: { required: true }
+  - type: textarea
     attributes: { label: CSS, description: "Colors must come from the wallpaper: var(--mod-accent), var(--mod-bg), var(--mod-surface), var(--mod-surface-2), var(--mod-text), var(--mod-muted), var(--mod-line), var(--mod-on-accent).", render: css }
   - type: input
     attributes: { label: Gist link, description: "CSS too long for the box? Put it in a gist (gist.github.com) and paste the link here instead.", placeholder: "https://gist.github.com/you/..." }

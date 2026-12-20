@@ -72,6 +72,20 @@ def rule_colors(rules, colors):
                 if not d.name.startswith("--mod-") and not d.lower_name.endswith("shadow"): value_colors(d.value, colors)  # shadows are dark on every wallpaper
             elif d.type in ("qualified-rule", "at-rule"): rule_colors([d], colors)
 
+def thumb_problems(f):
+    from PIL import Image
+    if os.path.getsize(f) > 2 * 1024 * 1024: return ["the thumbnail is over 2 MB"]
+    try:
+        with Image.open(f) as im:
+            fmt, (w, h) = im.format, im.size
+            im.verify()
+    except Exception: return ["the thumbnail isn't a picture Folio can open"]
+    ext = os.path.splitext(f)[1][1:].lower().replace("jpg", "jpeg")
+    if (fmt or "").lower() != ext: return [f"the thumbnail is really a {fmt} file: name it thumb.{(fmt or 'png').lower().replace('jpeg', 'jpg')}"]
+    if w < 640: return [f"the thumbnail is too small ({w}x{h}): make it at least 640 wide"]
+    if abs(w / h - 16 / 9) > 0.06: return [f"the thumbnail should be wide like a YouTube thumbnail (16:9), this one is {w}x{h}"]
+    return []
+
 def check(path):
     folder = os.path.basename(os.path.normpath(path)); bad, notes = [], []
     try: m = json.load(open(os.path.join(path, "mod.json"), encoding="utf-8"))
@@ -80,8 +94,11 @@ def check(path):
     try: css = open(os.path.join(path, "mod.css"), encoding="utf-8").read()
     except Exception as e: return folder, bad + [f"mod.css can't be read: {e}"], notes, m
     if len(css.encode()) > MAX: return folder, bad + ["mod.css is over 512 KB"], notes, m
-    extra = set(os.listdir(path)) - {"mod.json", "mod.css", "README.md"}
-    if extra: bad.append("only mod.json, mod.css and README.md go in the folder (found " + ", ".join(sorted(extra)) + ")")
+    files = set(os.listdir(path)); thumbs = sorted(f for f in files if re.fullmatch(r"thumb\.(png|jpg|jpeg|webp|gif)", f))
+    extra = files - {"mod.json", "mod.css", "README.md"} - set(thumbs)
+    if extra: bad.append("only mod.json, mod.css, a thumbnail and README.md go in the folder (found " + ", ".join(sorted(extra)) + ")")
+    if len(thumbs) != 1: bad.append("add one thumbnail: `thumb.png` (or .jpg, .webp, .gif), wide like a YouTube thumbnail (16:9)")
+    else: bad += thumb_problems(os.path.join(path, thumbs[0]))
     out, colors, mods = [], [], set()
     walk(tinycss2.parse_component_value_list(css, skip_comments=True), out, colors, mods)
     bad += out
