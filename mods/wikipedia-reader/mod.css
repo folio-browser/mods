@@ -1,0 +1,16 @@
+/* Wikipedia Reader: one calm column in the wallpaper's colors (Vector 2022 skin) */
+html, body, .mw-page-container, .vector-header-container, .mw-header, .vector-sticky-header, .mw-body, .vector-body, .mw-footer-container { background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+.vector-column-start, .vector-column-end, .vector-page-toolbar, .vector-main-menu-landmark, #vector-page-tools-pinned-container, .vector-pinned-container, #siteNotice, .mw-footer-container, .vector-header-end { display: none !important; }
+.mw-page-container { max-width: none !important; padding: 0 !important; }
+.mw-content-container, .mw-body { max-width: 720px !important; margin: 0 auto !important; padding-inline: 0 !important; grid-column: 1 / -1 !important; }
+.vector-header { max-width: 720px !important; margin: 0 auto !important; }
+.mw-page-container-inner { display: block !important; }
+.mw-body .firstHeading, .mw-body h1 { font-family: Georgia, "Noto Serif", serif !important; font-size: 2.6em !important; border: 0 !important; color: var(--mod-text) !important; }
+.mw-parser-output { font: 1.12em/1.75 Georgia, "Noto Serif", serif !important; color: var(--mod-text) !important; }
+.mw-parser-output :is(h2, h3) { font-family: Georgia, "Noto Serif", serif !important; color: var(--mod-text) !important; border-color: var(--mod-line) !important; }
+.mw-body a:not(.new), .vector-body a:not(.new) { color: var(--mod-accent) !important; }
+.infobox, .thumbinner, .wikitable, .navbox, .sidebar { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-color: var(--mod-line) !important; border-radius: 12px !important; }
+.infobox :is(th, td), .wikitable :is(th, td) { background: transparent !important; color: var(--mod-text) !important; border-color: var(--mod-line) !important; }
+.mw-parser-output img { border-radius: 8px; }
+.cdx-search-input__input, .vector-search-box-input, .cdx-text-input__input { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-color: var(--mod-line) !important; border-radius: 10px !important; }
+.mw-logo-wordmark, .mw-logo-tagline { filter: var(--mod-invert) !important; }

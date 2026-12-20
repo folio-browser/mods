@@ -1,0 +1,5 @@
+.folio-side-tab { min-height: 42px !important; margin-block: 3px !important; border-radius: 13px !important;
+  background: color-mix(in srgb, var(--mod-text) 7%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mod-text) 8%, transparent) !important; }
+.folio-side-tab:hover { background: color-mix(in srgb, var(--mod-text) 13%, transparent) !important; }
+.folio-side-tab[selected] { background: var(--mod-accent) !important; color: var(--mod-on-accent) !important; }
+.folio-side-tab[selected] .folio-side-tab-title { color: var(--mod-on-accent) !important; }
