@@ -1,0 +1,15 @@
+{
+ "id": "bot-test-calm",
+ "name": "Bot Test Calm",
+ "version": "1.0",
+ "desc": "Test of the form, ignore",
+ "author": "SammyNashed",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "example.com"
+ ],
+ "replaces": true
+}
