@@ -1,0 +1,14 @@
+{
+ "id": "desk-test",
+ "name": "Desk Test",
+ "version": "1.0",
+ "target": "site",
+ "sites": ["example.com"],
+ "preview": "https://example.com/",
+ "replaces": true,
+ "desc": "One short line about what it does",
+ "author": "your-github-name",
+ "license": "MIT",
+ "credits": "",
+ "does": ["Up to five short points", "shown on the mod's page"]
+}
