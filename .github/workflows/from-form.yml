@@ -17,9 +17,10 @@ jobs:
         run: |
           set +e
           mkdir -p /tmp/out
-          ID=$(python3 -I check/from_issue.py "$GITHUB_EVENT_PATH" /tmp/out)
+          ID=$(python3 check/from_issue.py "$GITHUB_EVENT_PATH" /tmp/out)
           case "$ID" in ERROR:*) gh issue comment "$N" --body "@$WHO ${ID#ERROR: }. Edit the form and I'll check again."; exit 1;; esac
-          python3 -I check/check.py "/tmp/out/$ID" > /tmp/report; R=$?
+          python3 check/check.py "/tmp/out/$ID" > /tmp/report; R=$?
+          if [ ! -s /tmp/report ]; then gh issue comment "$N" --body "Something went wrong on my side while checking. Sammy will look at it."; exit 1; fi
           if [ $R != 0 ]; then
             { echo "@$WHO thanks for sending it in! A few things to fix first:"; echo; cat /tmp/report; echo; echo "Edit the form and I'll check again."; } > /tmp/msg
             gh issue comment "$N" --body-file /tmp/msg; exit 1
@@ -29,7 +30,5 @@ jobs:
           git switch -c "$B"; rm -rf "mods/$ID"; cp -r "/tmp/out/$ID" "mods/$ID"; git add "mods/$ID"
           git commit -q -m "Add $ID from #$N" -m "Co-authored-by: $WHO <$WHO@users.noreply.github.com>"
           git push -fq origin "$B"
-          PRN=$(gh pr list --head "$B" --json number -q '.[0].number')
-          { echo "$ID by @$WHO, sent in with the form (#$N)."; echo; cat /tmp/report; echo; echo "Closes #$N"; } > /tmp/body
-          if [ -z "$PRN" ]; then gh pr create --head "$B" --title "New mod: $ID by @$WHO" --body-file /tmp/body; else gh pr edit "$PRN" --body-file /tmp/body; fi
-          gh issue comment "$N" --body "@$WHO it follows the rules ✅ Sammy will try it out next. You'll get a ping here when it's approved."
+          { echo "@$WHO it follows the rules ✅ Sammy will try it out next. You'll get a ping here when it's approved."; echo; cat /tmp/report; echo; echo "<sub>Sammy: try it with branch \`$B\`, then add the **approved** label to merge it.</sub>"; } > /tmp/msg
+          gh issue comment "$N" --body-file /tmp/msg

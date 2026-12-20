@@ -1,0 +1,23 @@
+# Sammy approves a form mod by adding the "approved" label. Only people who can label (him) can do this; the bot double-checks.
+name: Approve a form mod
+on:
+  issues:
+    types: [labeled]
+permissions: { contents: write, issues: write }
+jobs:
+  merge:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'new mod')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - env: { GH_TOKEN: "${{ github.token }}", N: "${{ github.event.issue.number }}", WHO: "${{ github.event.issue.user.login }}", BY: "${{ github.event.sender.login }}", REPO: "${{ github.repository }}" }
+        run: |
+          P=$(gh api "repos/$REPO/collaborators/$BY/permission" -q .permission)
+          [ "$P" = admin ] || { echo "not an admin: $BY"; exit 1; }
+          B=$(git branch -r --list "origin/mod/*-from-$N" | head -1 | tr -d ' ')
+          [ -n "$B" ] || { gh issue comment "$N" --body "I can't find this mod's branch. Was it checked?"; exit 1; }
+          git config user.name "folio-mods-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff -q "$B" -m "Approve mod from #$N by @$WHO"
+          git push -q origin HEAD:main && git push -q origin --delete "${B#origin/}"
+          gh issue close "$N" --comment "@$WHO your mod is approved 🎉 It shows up in Folio's Mods page with the next mods update. Thanks for making Folio better! Come say hi on the Folio Discord to get the Mod Maker role."

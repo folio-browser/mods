@@ -29,7 +29,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", PR: "${{ github.event.pull_request.number }}" }
         run: |
           set +e
-          if [ -s /tmp/ids ]; then python3 -I check/check.py /tmp/pr/* > /tmp/report; R=$?; else echo "No mod found. Put it in \`mods/<id>/\` (see \`template/\`)." > /tmp/report; R=1; fi
+          if [ -s /tmp/ids ]; then python3 check/check.py /tmp/pr/* > /tmp/report; R=$?; else echo "No mod found. Put it in \`mods/<id>/\` (see \`template/\`)." > /tmp/report; R=1; fi
           [ "${OTHER:-}" = 1 ] && { echo; echo "Note: this also changes files outside \`mods/\`. Sammy will look at those himself."; } >> /tmp/report
           gh pr comment "$PR" --body-file /tmp/report --edit-last 2>/dev/null || gh pr comment "$PR" --body-file /tmp/report
           exit $R
