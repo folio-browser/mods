@@ -18,12 +18,12 @@ jobs:
           set +e
           mkdir -p /tmp/out
           ID=$(python3 check/from_issue.py "$GITHUB_EVENT_PATH" /tmp/out)
-          case "$ID" in ERROR:*) gh issue comment "$N" --body "@$WHO ${ID#ERROR: }. Edit the form and I'll check again."; exit 1;; esac
+          case "$ID" in ERROR:*) gh issue comment "$N" --body "@$WHO ${ID#ERROR: }. Edit the form and I'll check again."; exit 0;; esac
           python3 check/check.py "/tmp/out/$ID" > /tmp/report; R=$?
           if [ ! -s /tmp/report ]; then gh issue comment "$N" --body "Something went wrong on my side while checking. Sammy will look at it."; exit 1; fi
           if [ $R != 0 ]; then
             { echo "@$WHO thanks for sending it in! A few things to fix first:"; echo; cat /tmp/report; echo; echo "Edit the form and I'll check again."; } > /tmp/msg
-            gh issue comment "$N" --body-file /tmp/msg; exit 1
+            gh issue comment "$N" --body-file /tmp/msg; exit 0
           fi
           B="mod/$ID-from-$N"
           git config user.name "folio-mods-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
