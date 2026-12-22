@@ -30,7 +30,7 @@ Read [the rules](RULES.md) first. The main one: **colors come from the wallpaper
 
 ## Trying yours
 
-Settings › Mods › Installed › Try a mod from a file *(coming in Folio 0.5b)*.
+Folio can't open a mod from your own computer yet. For now, send it in: the bot checks it, and Sammy tries it out in Folio.
 
 ## Questions
 
