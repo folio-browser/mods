@@ -1,4 +1,0 @@
-.folio-side-tab { border-radius: 0 !important; background: none !important; box-shadow: none !important; }
-.folio-side-tab:hover .folio-side-tab-title { color: var(--mod-accent) !important; }
-.folio-side-tab[selected] { box-shadow: inset 3px 0 var(--mod-accent) !important; }
-.folio-side-tab[selected] .folio-side-tab-title { color: var(--mod-accent) !important; font-weight: 600 !important; }
