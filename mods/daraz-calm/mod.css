@@ -1,0 +1,8 @@
+/* Daraz Calm */
+html, body { background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+header, nav, footer { background: var(--mod-surface) !important; border-color: var(--mod-line) !important; }
+[class*="card"], [class*="item"], [class*="product"] { background: var(--mod-surface) !important; border-color: var(--mod-line) !important; border-radius: 14px !important; }
+img { border-radius: 12px !important; }
+a { color: var(--mod-accent) !important; }
+button { border-radius: 999px !important; }
+input { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-radius: 999px !important; }

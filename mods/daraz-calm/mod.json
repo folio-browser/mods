@@ -1,0 +1,16 @@
+{
+ "id": "daraz-calm",
+ "name": "Daraz Calm",
+ "version": "1.0",
+ "desc": "Daraz in your wallpaper's colors, calmer shopping",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "daraz.pk"
+ ],
+ "replaces": true,
+ "preview": "https://www.daraz.pk/"
+}
