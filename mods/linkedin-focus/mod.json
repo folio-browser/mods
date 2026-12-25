@@ -1,0 +1,16 @@
+{
+ "id": "linkedin-focus",
+ "name": "LinkedIn Focus",
+ "version": "1.0",
+ "desc": "LinkedIn in your wallpaper's colors, less noise",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "linkedin.com"
+ ],
+ "replaces": true,
+ "preview": "https://www.linkedin.com/"
+}

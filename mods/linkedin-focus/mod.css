@@ -1,0 +1,9 @@
+/* LinkedIn Focus */
+:root, html, body { --color-background-canvas: var(--mod-bg) !important; --color-background-container: var(--mod-surface) !important;
+ --color-text: var(--mod-text) !important; --color-text-low-emphasis: var(--mod-muted) !important;
+ background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+header, nav, aside, main { background: var(--mod-bg) !important; }
+[class*="card"], section { background: var(--mod-surface) !important; border-color: var(--mod-line) !important; border-radius: 14px !important; }
+a { color: var(--mod-accent) !important; }
+button { border-radius: 999px !important; }
+input { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-radius: 999px !important; }
