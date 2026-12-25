@@ -1,0 +1,45 @@
+/* GitHub Focus: GitHub in your wallpaper's colors */
+:root, html, body {
+  --bgColor-default: var(--mod-bg) !important;
+  --bgColor-muted: var(--mod-surface) !important;
+  --bgColor-inset: var(--mod-surface) !important;
+  --bgColor-neutral-muted: var(--mod-surface-2) !important;
+  --fgColor-default: var(--mod-text) !important;
+  --fgColor-muted: var(--mod-muted) !important;
+  --borderColor-default: var(--mod-line) !important;
+  --borderColor-muted: var(--mod-line) !important;
+  --fgColor-accent: var(--mod-accent) !important;
+  --bgColor-accent-emphasis: var(--mod-accent) !important;
+  --fgColor-onEmphasis: var(--mod-on-accent) !important;
+  background: var(--mod-bg) !important;
+  color: var(--mod-text) !important;
+}
+header, .AppHeader, .Header { background: var(--mod-surface) !important; border-bottom: 1px solid var(--mod-line) !important; }
+.Box, .Box-row, .markdown-body table, .react-directory-row {
+  background: var(--mod-surface) !important;
+  border-color: var(--mod-line) !important;
+  border-radius: 12px !important;
+}
+a { color: var(--mod-accent) !important; }
+.btn-primary, [data-variant="primary"] {
+  background: var(--mod-accent) !important;
+  color: var(--mod-on-accent) !important;
+  border-color: transparent !important;
+}
+input, textarea, select, .form-control {
+  background: var(--mod-surface) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+  border-radius: 10px !important;
+}
+.markdown-body { color: var(--mod-text) !important; }
+.markdown-body code, .markdown-body pre, .blob-code, .highlight {
+  background: var(--mod-surface-2) !important;
+  color: var(--mod-text) !important;
+  border-radius: 8px !important;
+}
+.Counter, .Label, .topic-tag {
+  background: var(--mod-surface-2) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+}

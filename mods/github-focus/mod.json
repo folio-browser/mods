@@ -1,0 +1,16 @@
+{
+ "id": "github-focus",
+ "name": "GitHub Focus",
+ "version": "1.0",
+ "desc": "GitHub in your wallpaper's colors, easy on the eyes",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "github.com"
+ ],
+ "replaces": true,
+ "preview": "https://github.com/"
+}
