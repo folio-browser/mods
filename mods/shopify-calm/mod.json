@@ -1,0 +1,16 @@
+{
+ "id": "shopify-calm",
+ "name": "Shopify Calm",
+ "version": "1.0",
+ "desc": "Shopify in your wallpaper's colors, calmer store work",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "shopify.com"
+ ],
+ "replaces": true,
+ "preview": "https://www.shopify.com/"
+}

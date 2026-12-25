@@ -1,0 +1,9 @@
+/* Shopify Calm */
+:root, html, body { --p-color-bg: var(--mod-bg) !important; --p-color-bg-surface: var(--mod-surface) !important;
+ --p-color-text: var(--mod-text) !important; --p-color-text-secondary: var(--mod-muted) !important;
+ --p-color-border: var(--mod-line) !important; background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+header, nav, aside, main { background: var(--mod-bg) !important; }
+[class*="Card"], section { background: var(--mod-surface) !important; border-color: var(--mod-line) !important; border-radius: 14px !important; }
+a { color: var(--mod-accent) !important; }
+button { border-radius: 10px !important; }
+input, textarea, select { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-color: var(--mod-line) !important; border-radius: 10px !important; }
