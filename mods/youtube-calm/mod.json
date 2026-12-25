@@ -1,0 +1,16 @@
+{
+ "id": "youtube-calm",
+ "name": "YouTube Calm",
+ "version": "1.0",
+ "desc": "YouTube in your wallpaper's colors, calmer and rounder",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "youtube.com"
+ ],
+ "replaces": true,
+ "preview": "https://www.youtube.com/"
+}

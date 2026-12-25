@@ -1,0 +1,39 @@
+/* YouTube Calm: YouTube in your wallpaper's colors */
+html, ytd-app, #masthead-container, #guide-content, ytd-mini-guide-renderer {
+  --yt-spec-base-background: var(--mod-bg) !important;
+  --yt-spec-raised-background: var(--mod-surface) !important;
+  --yt-spec-menu-background: var(--mod-surface) !important;
+  --yt-spec-text-primary: var(--mod-text) !important;
+  --yt-spec-text-secondary: var(--mod-muted) !important;
+  --yt-spec-badge-chip-background: var(--mod-surface-2) !important;
+  --yt-spec-call-to-action: var(--mod-accent) !important;
+  --yt-spec-outline: var(--mod-line) !important;
+  background: var(--mod-bg) !important;
+  color: var(--mod-text) !important;
+}
+#masthead-container, #guide-content { background: var(--mod-bg) !important; }
+ytd-thumbnail img, yt-image img, .ytp-videowall-still-image { border-radius: 16px !important; }
+ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer { border-radius: 16px !important; }
+yt-chip-cloud-chip-renderer, .yt-spec-button-shape-next--filled {
+  background: var(--mod-surface-2) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+}
+.yt-spec-button-shape-next--call-to-action, ytd-subscribe-button-renderer .yt-spec-button-shape-next--filled {
+  background: var(--mod-accent) !important;
+  color: var(--mod-on-accent) !important;
+}
+#search-input, #search-form, ytd-searchbox #container {
+  background: var(--mod-surface) !important;
+  border-color: var(--mod-line) !important;
+  border-radius: 999px !important;
+}
+a { color: var(--mod-accent) !important; }
+#video-title, .title, h1, h2, h3 { color: var(--mod-text) !important; }
+#metadata-line, .ytd-video-meta-block, #owner-sub-count { color: var(--mod-muted) !important; }
+tp-yt-paper-dialog, ytd-popup-container, yt-dropdown-menu {
+  background: var(--mod-surface) !important;
+  color: var(--mod-text) !important;
+  border: 1px solid var(--mod-line) !important;
+  border-radius: 16px !important;
+}
