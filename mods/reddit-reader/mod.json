@@ -1,0 +1,16 @@
+{
+ "id": "reddit-reader",
+ "name": "Reddit Reader",
+ "version": "1.0",
+ "desc": "Reddit in your wallpaper's colors, calm reading",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "reddit.com"
+ ],
+ "replaces": true,
+ "preview": "https://www.reddit.com/"
+}
