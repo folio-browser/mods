@@ -1,0 +1,31 @@
+/* WhatsApp Wallpaper: WhatsApp Web in your wallpaper's colors */
+:root, html, body {
+  --background-default: var(--mod-bg) !important;
+  --background-default-active: var(--mod-surface-2) !important;
+  --panel-background: var(--mod-surface) !important;
+  --panel-header-background: var(--mod-surface) !important;
+  --conversation-panel-background: var(--mod-bg) !important;
+  --primary: var(--mod-text) !important;
+  --secondary: var(--mod-muted) !important;
+  --border-default: var(--mod-line) !important;
+  --border-stronger: var(--mod-line) !important;
+  --incoming-background: var(--mod-surface) !important;
+  --outgoing-background: var(--mod-accent) !important;
+  --compose-input-background: var(--mod-surface) !important;
+  --rich-text-panel-background: var(--mod-surface) !important;
+  background: var(--mod-bg) !important;
+  color: var(--mod-text) !important;
+}
+.message-in .copyable-text, .message-out .copyable-text { border-radius: 14px !important; }
+.message-out { color: var(--mod-on-accent) !important; }
+a { color: var(--mod-accent) !important; }
+button[aria-label="Send"], button[aria-label="Voice message"] {
+  background: var(--mod-accent) !important;
+  color: var(--mod-on-accent) !important;
+  border-radius: 999px !important;
+}
+input, [contenteditable="true"] {
+  background: var(--mod-surface) !important;
+  color: var(--mod-text) !important;
+  border-radius: 999px !important;
+}

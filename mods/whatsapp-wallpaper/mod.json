@@ -1,0 +1,16 @@
+{
+ "id": "whatsapp-wallpaper",
+ "name": "WhatsApp Wallpaper",
+ "version": "1.0",
+ "desc": "WhatsApp Web in your wallpaper's colors",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "web.whatsapp.com"
+ ],
+ "replaces": true,
+ "preview": "https://web.whatsapp.com/"
+}
