@@ -1,0 +1,16 @@
+{
+ "id": "chatgpt-calm",
+ "name": "ChatGPT Calm",
+ "version": "1.0",
+ "desc": "ChatGPT in your wallpaper's colors, easier reading",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "chatgpt.com"
+ ],
+ "replaces": true,
+ "preview": "https://chatgpt.com/"
+}
