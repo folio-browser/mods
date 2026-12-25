@@ -1,0 +1,8 @@
+/* Gmail Calm */
+html, body { background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+[role="main"], [role="navigation"], header { background: var(--mod-bg) !important; }
+table, tr, td { border-color: var(--mod-line) !important; }
+tr:hover { background: var(--mod-surface) !important; }
+a { color: var(--mod-accent) !important; }
+button, [role="button"] { border-radius: 999px !important; }
+input { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-radius: 999px !important; }

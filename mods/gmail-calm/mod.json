@@ -1,0 +1,16 @@
+{
+ "id": "gmail-calm",
+ "name": "Gmail Calm",
+ "version": "1.0",
+ "desc": "Gmail in your wallpaper's colors, calmer inbox",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "mail.google.com"
+ ],
+ "replaces": true,
+ "preview": "https://mail.google.com/"
+}
