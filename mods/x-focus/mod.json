@@ -1,0 +1,16 @@
+{
+ "id": "x-focus",
+ "name": "X Focus",
+ "version": "1.0",
+ "desc": "X in your wallpaper's colors, calmer timeline",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "x.com"
+ ],
+ "replaces": true,
+ "preview": "https://x.com/"
+}

@@ -1,0 +1,8 @@
+/* X Focus */
+:root, html, body { background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+[data-testid="primaryColumn"], [data-testid="sidebarColumn"], header, nav { background: var(--mod-bg) !important; border-color: var(--mod-line) !important; }
+article { border-color: var(--mod-line) !important; }
+article img, article video { border-radius: 16px !important; }
+a { color: var(--mod-accent) !important; }
+[data-testid="tweetButton"], [data-testid="tweetButtonInline"] { background: var(--mod-accent) !important; color: var(--mod-on-accent) !important; border-radius: 999px !important; }
+input { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-radius: 999px !important; }
