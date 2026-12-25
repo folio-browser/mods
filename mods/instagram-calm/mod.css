@@ -1,0 +1,10 @@
+/* Instagram Calm */
+:root, html, body { --ig-primary-background: var(--mod-bg) !important; --ig-secondary-background: var(--mod-surface) !important;
+ --ig-primary-text: var(--mod-text) !important; --ig-secondary-text: var(--mod-muted) !important;
+ --ig-separator: var(--mod-line) !important; --ig-link: var(--mod-accent) !important;
+ background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+article, [role="dialog"], nav, header { background: var(--mod-bg) !important; border-color: var(--mod-line) !important; }
+article img, article video { border-radius: 16px !important; }
+a { color: var(--mod-accent) !important; }
+button { border-radius: 12px !important; }
+input { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-radius: 999px !important; }

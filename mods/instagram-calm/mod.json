@@ -1,0 +1,16 @@
+{
+ "id": "instagram-calm",
+ "name": "Instagram Calm",
+ "version": "1.0",
+ "desc": "Instagram in your wallpaper's colors, calmer feed",
+ "author": "Tzassociates-51214",
+ "license": "MIT",
+ "credits": "",
+ "partOfFolio": false,
+ "target": "site",
+ "sites": [
+  "instagram.com"
+ ],
+ "replaces": true,
+ "preview": "https://www.instagram.com/"
+}
