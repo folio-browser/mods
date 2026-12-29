@@ -1,0 +1,4 @@
+/* the dark half of the picture is see-through: it takes the wallpaper's color */
+.b-words .mpic { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--accent) 20%, #17161b); }
+/* one mod: its title in the middle, above it */
+.b-mods:has(.mgrid.few) .msaid { text-align: center; }
