@@ -10,9 +10,9 @@ Find them in Folio: **Settings › Mods**.
 
 **With git:** add `mods/<id>/mod.json` and `mod.css` (copy [`template/`](template/)) and open a pull request.
 
-Then Sammy tries it out. Approved mods show up in Folio with the next mods update, with your name on them. Loved ones can come with Folio itself (switched off until people turn them on), always with your name.
+Then it's tested on the real site and in every Folio version that has mods, and Sammy tries it out. Approved mods show up in Folio with the next mods update, with your name on them. Loved ones can come with Folio itself (switched off until people turn them on), always with your name.
 
-**Thumbnail:** every mod needs one: wide like a YouTube thumbnail (16:9), at least 640 wide, under 2 MB, GIFs are fine. Zoom in on the one thing your mod changes; arrows, before/after and a few words all welcome. It's your mod's cover in Folio's Mods page.
+**Thumbnail:** a real before and after. Screenshot the site without your mod and with it, the same page, and put them side by side: 16:9, at least 640 wide, under 2 MB. A GIF that goes from before to after works too. It's your mod's cover in Folio, and it's how people decide.
 
 Read [the rules](RULES.md) first. The main one: **colors come from the wallpaper.**
 
@@ -27,6 +27,36 @@ Read [the rules](RULES.md) first. The main one: **colors come from the wallpaper
 | `--mod-text`, `--mod-muted` | text, quieter text |
 | `--mod-line` | borders |
 | `--mod-invert` | a `filter` that flips dark logos on dark wallpapers only |
+
+## Settings
+
+**Coming in the next Folio release.** A mod can have switches, choices and sliders. People find them on the mod's page in Folio, and the site changes while they move them.
+
+In `mod.json` (or the Settings box of the form):
+
+```json
+[
+ { "id": "shorts", "label": "Show Shorts", "type": "switch", "default": "off" },
+ { "id": "look", "label": "Look", "type": "choice", "default": "calm", "options": [ { "value": "calm", "label": "Calm" }, { "value": "bold", "label": "Bold" } ] },
+ { "id": "width", "label": "Page width", "type": "number", "min": 600, "max": 1000, "step": 20, "unit": "px", "default": 720 }
+]
+```
+
+In `mod.css` each one is `--opt-<mod id>-<setting id>`. Write the defaults yourself, in a `:root` of their own, so the mod also works in Folio versions from before settings:
+
+```css
+:root {
+  --opt-my-mod-shorts: off;
+  --opt-my-mod-look: calm;
+  --opt-my-mod-width: 720px;
+}
+main { max-width: var(--opt-my-mod-width) !important; }
+@container style(--opt-my-mod-shorts: off) {
+  .shorts { display: none !important; }
+}
+```
+
+The mod id is the name in small letters with dashes: "My Mod" is `my-mod`. Up to 12 settings.
 
 ## Trying yours
 

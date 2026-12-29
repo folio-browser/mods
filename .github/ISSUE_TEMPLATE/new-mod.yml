@@ -4,10 +4,13 @@ title: "New mod: "
 labels: ["new mod"]
 body:
   - type: input
-    attributes: { label: Mod name, placeholder: Cozy Reddit }
+    attributes: { label: Mod name, description: 25 characters at most., placeholder: Cozy Reddit }
     validations: { required: true }
   - type: input
-    attributes: { label: One line about it, placeholder: Reddit in your wallpaper's colors }
+    attributes: { label: One line about it, description: 100 characters at most., placeholder: Reddit in your wallpaper's colors }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What it changes, description: "Up to five short points, one per line. People see them on your mod's page.", placeholder: "Posts in one calm column\nThe side menus are hidden" }
     validations: { required: true }
   - type: dropdown
     attributes: { label: "What does it restyle?", options: ["Websites", "Folio itself"] }
@@ -15,21 +18,33 @@ body:
   - type: input
     attributes: { label: Websites, description: For website mods. Separate with commas., placeholder: reddit.com }
   - type: input
-    attributes: { label: Page to show it on, description: "For website mods: a page where your mod looks its best, no sign-in needed. Folio's before/after pictures are taken there.", placeholder: "https://www.reddit.com/r/EarthPorn/" }
+    attributes: { label: Page to show it on, description: "For website mods: a page where your mod looks its best, no sign-in needed if there is one. It's tested there.", placeholder: "https://www.reddit.com/r/EarthPorn/" }
   - type: checkboxes
     attributes:
       label: "Which parts of Folio?"
       description: For Folio mods. Two mods that change the same part can't be on together.
       options: [{ label: tabs }, { label: page }, { label: sidebar }, { label: toolbar }, { label: urlbar }, { label: newtab }, { label: menus }]
   - type: textarea
-    attributes: { label: Thumbnail, description: "Drag your thumbnail in here. Wide like a YouTube thumbnail (16:9), at least 640 wide, under 2 MB. GIFs are fine. Show off the one thing your mod changes." }
+    attributes: { label: Thumbnail, description: "Drag it in here. Two real screenshots of the same page side by side: the site without your mod, and with it. No title cards or logos. 16:9, at least 640 wide, under 2 MB. A GIF that goes from before to after is fine too." }
     validations: { required: true }
   - type: textarea
     attributes: { label: CSS, description: "Colors must come from the wallpaper: var(--mod-accent), var(--mod-bg), var(--mod-surface), var(--mod-surface-2), var(--mod-text), var(--mod-muted), var(--mod-line), var(--mod-on-accent).", render: css }
   - type: input
     attributes: { label: Gist link, description: "CSS too long for the box? Put it in a gist (gist.github.com) and paste the link here instead.", placeholder: "https://gist.github.com/you/..." }
+  - type: textarea
+    attributes: { label: Settings, description: "Optional. Switches, choices and sliders people can change in Folio. How to write them: https://github.com/folio-browser/mods#settings", render: json }
+  - type: input
+    attributes: { label: Version, description: "Only for an update of a mod that's already in: a higher number than before.", placeholder: "1.0" }
   - type: input
     attributes: { label: Credits, description: Anyone whose work or ideas you used., placeholder: inspired by ... }
+  - type: checkboxes
+    attributes:
+      label: Before you send it
+      options:
+        - label: The thumbnail is a real before and after of the site.
+          required: true
+        - label: I read all the text and pressed the buttons with the mod on, on a light and a dark wallpaper.
+          required: true
   - type: checkboxes
     attributes:
       label: Permission

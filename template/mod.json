@@ -5,6 +5,7 @@
  "target": "site",
  "sites": ["example.com"],
  "preview": "https://example.com/",
+ "pages": ["https://example.com/", "https://example.com/another-kind-of-page"],
  "replaces": true,
  "desc": "One short line about what it does",
  "author": "your-github-name",
