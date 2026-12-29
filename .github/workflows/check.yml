@@ -1,14 +1,16 @@
-# Checks mods in pull requests. Runs the checker from main and only READS the pull request's files, so nothing from a pull request is ever run.
+# Checks mods in pull requests. Read-only token, no secrets. Runs the checker from main and only READS the pull request's files.
+# The result is the tick or cross on the pull request; the details are in the run's summary.
 name: Check mods
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
-permissions: { contents: read, pull-requests: write }
+permissions: { contents: read, pull-requests: read }
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.base.ref }}", persist-credentials: false }
       - name: Get the mod files (data only)
         env: { GH_TOKEN: "${{ github.token }}", PR: "${{ github.event.pull_request.number }}" }
         run: |
@@ -31,5 +33,5 @@ jobs:
           set +e
           if [ -s /tmp/ids ]; then python3 check/check.py /tmp/pr/* > /tmp/report; R=$?; else echo "No mod found. Put it in \`mods/<id>/\` (see \`template/\`)." > /tmp/report; R=1; fi
           [ "${OTHER:-}" = 1 ] && { echo; echo "Note: this also changes files outside \`mods/\`. Sammy will look at those himself."; } >> /tmp/report
-          gh pr comment "$PR" --body-file /tmp/report --edit-last 2>/dev/null || gh pr comment "$PR" --body-file /tmp/report
+          tee -a "$GITHUB_STEP_SUMMARY" < /tmp/report
           exit $R
