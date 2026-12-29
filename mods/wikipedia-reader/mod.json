@@ -1,7 +1,7 @@
 {
  "id": "wikipedia-reader",
  "name": "Wikipedia Reader",
- "version": "1.0",
+ "version": "1.1",
  "target": "site",
  "sites": [
   "wikipedia.org"
@@ -13,6 +13,10 @@
   "Text in one comfortable column",
   "Your wallpaper's colors",
   "The side menus are hidden"
+ ],
+ "settings": [
+  { "id": "width", "label": "Column width", "type": "number", "min": 600, "max": 1100, "step": 20, "unit": "px", "default": 720 },
+  { "id": "letters", "label": "Letters", "type": "choice", "default": "book", "options": [ { "value": "book", "label": "Book" }, { "value": "plain", "label": "Plain" } ] }
  ],
  "license": "MIT",
  "preview": "https://en.wikipedia.org/wiki/Lake_Bohinj"
