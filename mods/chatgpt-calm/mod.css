@@ -1,0 +1,10 @@
+/* ChatGPT Calm */
+:root, html, body { --main-surface-primary: var(--mod-bg) !important; --main-surface-secondary: var(--mod-surface) !important;
+ --text-primary: var(--mod-text) !important; --text-secondary: var(--mod-muted) !important;
+ --border-light: var(--mod-line) !important; background: var(--mod-bg) !important; color: var(--mod-text) !important; }
+main, aside, nav { background: var(--mod-bg) !important; }
+[class*="markdown"] { color: var(--mod-text) !important; line-height: 1.75 !important; }
+[class*="markdown"] code, [class*="markdown"] pre { background: var(--mod-surface-2) !important; border-radius: 10px !important; }
+a { color: var(--mod-accent) !important; }
+textarea, [contenteditable="true"] { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-radius: 18px !important; }
+button { border-radius: 12px !important; }
