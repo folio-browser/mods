@@ -20,3 +20,13 @@ html, body, .mw-page-container, .vector-header-container, .mw-header, .vector-st
 .mw-parser-output img { border-radius: 8px; }
 .cdx-search-input__input, .vector-search-box-input, .cdx-text-input__input { background: var(--mod-surface) !important; color: var(--mod-text) !important; border-color: var(--mod-line) !important; border-radius: 10px !important; }
 .mw-logo-wordmark, .mw-logo-tagline { filter: var(--mod-invert) !important; }
+/* www.wikipedia.org, the front page with the globe: its own look, in the wallpaper's colors */
+body#www-wikipedia-org { --background-color-base: var(--mod-bg); --background-color-neutral: var(--mod-surface-2); --background-color-neutral-subtle: var(--mod-surface); --background-color-interactive: var(--mod-surface-2); --background-color-interactive-subtle: var(--mod-surface); --background-color-progressive: var(--mod-accent); --background-color-progressive--hover: var(--mod-accent); --background-color-progressive--active: var(--mod-accent); --background-color-progressive-subtle: var(--mod-surface-2);
+  --color-base: var(--mod-text); --color-base--hover: var(--mod-text); --color-emphasized: var(--mod-text); --color-neutral: var(--mod-text); --color-subtle: var(--mod-muted); --color-placeholder: var(--mod-muted); --color-progressive: var(--mod-accent); --color-progressive--hover: var(--mod-accent); --color-visited: var(--mod-accent); --color-inverted: var(--mod-on-accent); --color-inverted-fixed: var(--mod-on-accent);
+  --border-color-base: var(--mod-line); --border-color-subtle: var(--mod-line); --border-color-interactive: var(--mod-accent); --border-color-progressive: var(--mod-accent); --border-color-progressive--hover: var(--mod-accent); --border-color-progressive--focus: var(--mod-accent); --border-base: 1px solid var(--mod-line); --border-subtle: 1px solid var(--mod-line); --box-shadow-color-progressive--focus: var(--mod-accent); --box-shadow-color-inverted: transparent; }
+#www-wikipedia-org :is(#searchInput, .suggestions-dropdown) { background: var(--mod-surface) !important; color: var(--mod-text) !important; }
+#www-wikipedia-org .search-container .pure-button { background: var(--mod-surface-2) !important; border-color: var(--mod-line) !important; }
+#www-wikipedia-org .svg-search-icon { mix-blend-mode: difference; }
+#www-wikipedia-org :is(.central-textlogo__image, .svg-Wikimedia-logo_black, .svg-arrow-down) { filter: var(--mod-invert) !important; }
+#p-lang-btn-label { color: var(--mod-accent) !important; }
+#p-lang-btn-label .vector-icon { background-color: var(--mod-accent) !important; }
